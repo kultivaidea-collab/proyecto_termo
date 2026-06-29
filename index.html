@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidrante</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    
+    <style>
+        cuerpo {
+            margen: 0;
+            relleno: 0;
+            color de fondo: #111111;
+            pantalla: flexible;
+            justificar-contenido: centro;
+            alinear-elementos: centro;
+            altura: 100vh;
+            familia de fuentes: sans-serif;
+            desbordamiento: oculto;
+        }
+        
+        /* Ajustado a 85vh para dar espacio de sobra a las barras de Safari y Chrome */
+        visor de modelos {
+            ancho: 100%;
+            altura: 85vh;
+            --ar-button-display: bloque;
+        }
+
+        /* DISEÑO FINAL: Centrado simétrico calibrado y tipografía en negrita */
+        #ar-button {
+            color de fondo: rgba(255, 255, 255, 0,08); /* Fondo con 8% de opacidad */
+            filtro de fondo: desenfoque (12px); /* Efecto esmerilado para Android */
+            -webkit-fondo-filtro: desenfoque (12px); /* Efecto esmerilado para iPhone */
+            
+            /* Icono de Realidad Aumentada (reajustado a 18px de la izquierda) */
+            background-image: url(https://modelviewer.dev/assets/ic_view_in_ar_new_googblue_24dp.png);
+            background-repeat: no-repeat;
+            background-position: 18px 50%;
+            background-size: 24px 24px;
+            
+            color: #ffffff; /* Texto blanco de alta lectura */
+            familia de fuentes: sans-serif;
+            tamaño de fuente: 16px;
+            
+            /* CORRECCIONES ESTÉTICAS SOLICITADAS: */
+            peso de fuente: negrita; /* Texto en negrita para mayor impacto */
+            relleno: 0 44px 0 52px; /* Nuevos márgenes para equilibrar el eje central */
+            
+            espacio en blanco: nowrap; /* Prohíbe que "espacio" se vaya abajo */
+            ancho: automático; /* Permite al botón estirarse a lo ancho */
+            pantalla: bloque en línea; /* Activa el comportamiento flexible */
+            
+            radio del borde: 30px; /* Bordes completamente ovalados */
+            altura: 54px;
+            altura de línea: 54px;
+            
+            /* Biselado de cristal y sombras de profundidad */
+            borde: 1px sólido rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                        0 0 15px rgba(255, 255, 255, 0.05);
+            
+            posición: absoluta;
+            izquierda: 50%;
+            transformar: trasladarX(-50%);
+            abajo: 60px; /* Lo separa comodamente de los marcos inferiores */
+            Índice z: 999;
+            cursor: puntero;
+            transición: todos 0,3 s de facilidad;
+        }
+
+        /* Comentarios visuales al pulsar el botón en la pantalla táctil */
+        #ar-button:active {
+            transformar: trasladarX(-50%) escala(0.95);
+            color de fondo: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+<cuerpo>
+
+    <visor de modelos
+        src="termo_android.glb"
+        ios-src="termo_apple.usdz"
+        Arkansas
+        ar-modes="vista rápida del visor de escenas"
+        controles de la cámara
+        intensidad de sombra="1"
+        imagen-ambiente="neutral"
+        rotación automática
+        escala ar="fija"
+        deshabilitar zoom>
+        
+        <button slot="ar-button" id="ar-button">
+            Ver en tu espacio
+        </button>
+        
+    </model-viewer>
+
+</body>
+</html>
